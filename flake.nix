@@ -29,11 +29,9 @@
             autoreconf -vi
           '';
 
-          installPhase = ''
-            mkdir -p $out/bin
-            # Copy the actual binary, not the libtool wrapper
-            cp .libs/hqx $out/bin/
-          '';
+          configureFlags = [ "--prefix=${placeholder "out"}" ];
+
+          # Use default install which properly handles library dependencies
         };
       in
       {
