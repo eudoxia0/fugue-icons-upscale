@@ -2,7 +2,7 @@
   description = "Pixel art icon upscaling environment";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -22,8 +22,12 @@
             sha256 = "sha256-linClSssNFIVC7oqV+QNYMGM+ycFdzC/6H5H+P2xpY8=";
           };
 
-          buildInputs = with pkgs; [ libpng ];
-          nativeBuildInputs = with pkgs; [ autoconf pkg-config ];
+          buildInputs = with pkgs; [ libpng libdevil ];
+          nativeBuildInputs = with pkgs; [ autoconf automake libtool pkg-config ];
+
+          preConfigure = ''
+            autoreconf -vi
+          '';
 
           makeFlags = [ "PREFIX=$(out)" ];
 

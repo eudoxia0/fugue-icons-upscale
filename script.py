@@ -84,7 +84,7 @@ def hqx() -> list[Row]:
         for i in ICONS:
             input: str = f"in/{i}.png"
             output: str = f"out/hqx/{i}-{scale}x.png"
-            cmd: str = f"hqx {scale} {input} {output}"
+            cmd: str = f"hqx -s {scale} {input} {output}"
             files.append(output)
             system(cmd)
         rows.append(Row(title=title, files=files))
