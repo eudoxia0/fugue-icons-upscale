@@ -141,6 +141,22 @@ def hqx() -> list[Row]:
         rows.append(Row(title=title, files=files))
     return rows
 
+def xbrz() -> list[Row]:
+    """Test xBRZ algorithm for pixel art upscaling"""
+    rows: list[Row] = []
+    ensure_dir("out/xbrz")
+    for scale in [2, 3, 4, 5]:
+        title: str = f"xBRZ {scale}x"
+        files: list[str] = []
+        for i in ICONS:
+            input: str = f"in/{i}.png"
+            output: str = f"out/xbrz/{i}-{scale}x.png"
+            cmd: str = f"xbrzscale {scale} {input} {output}"
+            files.append(output)
+            system(cmd)
+        rows.append(Row(title=title, files=files))
+    return rows
+
 def waifu2x(noise_level: int = 0) -> list[Row]:
     """Try waifu2x if available"""
     rows: list[Row] = []
@@ -229,6 +245,7 @@ def main():
     rows.extend(imagemagick_filters())
     rows.extend(scalenx())
     rows.extend(hqx())
+    rows.extend(xbrz())
     rows.extend(waifu2x())
     rows.extend(waifu2x_smoothed())
     generate_html(rows)
