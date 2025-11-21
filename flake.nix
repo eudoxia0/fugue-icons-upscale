@@ -19,11 +19,11 @@
             owner = "grom358";
             repo = "hqx";
             rev = "a1c7d415f4bb7b947c4c2e47faf220b0148f4bac";
-            sha256 = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+            sha256 = "sha256-linClSssNFIVC7oqV+QNYMGM+ycFdzC/6H5H+P2xpY8=";
           };
 
           buildInputs = with pkgs; [ libpng ];
-          nativeBuildInputs = with pkgs; [ pkg-config ];
+          nativeBuildInputs = with pkgs; [ autoconf pkg-config ];
 
           makeFlags = [ "PREFIX=$(out)" ];
 
