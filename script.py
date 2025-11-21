@@ -2,6 +2,8 @@
 import os
 import shutil
 from dataclasses import dataclass
+from PIL import Image
+from ScaleNx import scale2x, scale3x, scale4x
 
 ICONS: list[str] = [
     "arrow-branch-270",
@@ -72,6 +74,24 @@ def imagemagick_filters() -> list[Row]:
                 files.append(output)
                 system(cmd)
             rows.append(Row(title=title, files=files))
+    return rows
+
+def scalenx() -> list[Row]:
+    """Test ScaleNx (Scale2x/3x/4x) algorithm for pixel art upscaling"""
+    rows: list[Row] = []
+    ensure_dir("out/scalenx")
+    scale_functions = {2: scale2x, 3: scale3x, 4: scale4x}
+    for scale, scale_func in scale_functions.items():
+        title: str = f"Scale{scale}x"
+        files: list[str] = []
+        for i in ICONS:
+            input_path: str = f"in/{i}.png"
+            output_path: str = f"out/scalenx/{i}-{scale}x.png"
+            img = Image.open(input_path)
+            scaled_img = scale_func(img)
+            scaled_img.save(output_path)
+            files.append(output_path)
+        rows.append(Row(title=title, files=files))
     return rows
 
 def hqx() -> list[Row]:
@@ -176,6 +196,7 @@ def main():
     rows.extend(imagemagick())
     rows.extend(imagemagick_downscaled())
     rows.extend(imagemagick_filters())
+    rows.extend(scalenx())
     rows.extend(hqx())
     rows.extend(waifu2x())
     rows.extend(waifu2x_smoothed())

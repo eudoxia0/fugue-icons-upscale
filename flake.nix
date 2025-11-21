@@ -11,6 +11,19 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
 
+        pythonWithPackages = pkgs.python3.withPackages (ps: with ps; [
+          (ps.buildPythonPackage rec {
+            pname = "scalenx";
+            version = "2025.11.15.34";
+            src = ps.fetchPypi {
+              inherit pname version;
+              sha256 = "sha256-hctBmNfS8d2n4Kon5MEsjsdd6vCWSBhsDL5YZOCABPU=";
+            };
+            doCheck = false;
+            propagatedBuildInputs = [ ps.pillow ];
+          })
+        ]);
+
         hqx = pkgs.stdenv.mkDerivation {
           pname = "hqx";
           version = "1.1";
@@ -37,7 +50,7 @@
       {
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            python3
+            pythonWithPackages
             imagemagick
             waifu2x-converter-cpp
             hqx
