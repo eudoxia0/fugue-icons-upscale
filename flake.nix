@@ -77,6 +77,7 @@
             pythonWithPackages
             imagemagick
             waifu2x-converter-cpp
+            realesrgan-ncnn-vulkan
             hqx
             xbrzscale
           ];
@@ -87,6 +88,7 @@
             echo "  - Python: $(python --version)"
             echo "  - ImageMagick: $(magick --version | head -n1)"
             echo "  - waifu2x-converter-cpp: $(waifu2x-converter-cpp --version 2>&1 | head -n1 || echo 'installed')"
+            echo "  - realesrgan-ncnn-vulkan: installed"
             echo "  - hqx: installed"
           '';
         };

@@ -192,6 +192,22 @@ def waifu2x_smoothed() -> list[Row]:
     rows.append(Row(title=title, files=files))
     return rows
 
+def realesrgan() -> list[Row]:
+    """Test Real-ESRGAN for AI-based upscaling"""
+    rows: list[Row] = []
+    ensure_dir("out/realesrgan")
+    for scale in [2, 4]:
+        title: str = f"Real-ESRGAN {scale}x"
+        files: list[str] = []
+        for i in ICONS:
+            input: str = f"in/{i}.png"
+            output: str = f"out/realesrgan/{i}-{scale}x.png"
+            cmd: str = f"realesrgan-ncnn-vulkan -i {input} -o {output} -s {scale}"
+            files.append(output)
+            system(cmd)
+        rows.append(Row(title=title, files=files))
+    return rows
+
 def generate_html(rows: list[Row]):
     css: str = """
     body {
@@ -248,6 +264,7 @@ def main():
     rows.extend(xbrz())
     rows.extend(waifu2x())
     rows.extend(waifu2x_smoothed())
+    rows.extend(realesrgan())
     generate_html(rows)
 
 if __name__ == "__main__":
