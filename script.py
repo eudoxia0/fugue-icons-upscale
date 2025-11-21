@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 import os
 import shutil
+from dataclasses import dataclass
 
 ICONS: list[str] = [
     "arrow-branch-270",
@@ -13,17 +14,29 @@ ICONS: list[str] = [
     "pill",
 ]
 
+@dataclass(frozen=True)
+class Row:
+    title: str
+    files: list[str]
+
+rows: list[Row] = []
+
 if os.path.exists("out"):
     shutil.rmtree("out")
 os.mkdir("out")
 
+# ImageMagick
 os.mkdir("out/imagemagick")
-for i in ICONS:
-    for scale in [200, 400, 600]:
+for scale in [200, 400, 600]:
+    title: str = f"ImageMagick, {scale}%"
+    files: list[str] = []
+    for i in ICONS:
         input: str = f"in/{i}.png"
         output: str = f"out/imagemagick/{i}-{scale}.png"
         cmd: str = f"magick {input} -filter point -resize {scale}% {output}"
+        files.append(output)
         os.system(cmd)
+    rows.append(Row(title=title, files=files))
 
 CSS: str = """
 body {
@@ -59,12 +72,11 @@ with open("index.html", "w") as f:
         f.write(f"<td><img src='./in/{i}.png' width='32px' height='32px' /></td>")
     f.write("</tr>")
 
-    # ImageMagick
-    for scale in [200, 400, 600]:
+    for row in rows:
         f.write("<tr>")
-        f.write(f"<td>ImageMagick, {scale}%</td>")
-        for i in ICONS:
-            f.write(f"<td><img src='./out/imagemagick/{i}-{scale}.png' width='32px' height='32px' /></td>")
+        f.write(f"<td>{row.title}</td>")
+        for file in row.files:
+            f.write(f"<td><img src='./{file}' width='32px' height='32px' /></td>")
         f.write("</tr>")
 
     f.write(f"</tbody></table></body><style>{CSS}</style></html>")
