@@ -37,6 +37,18 @@ for scale in [200, 400, 600]:
         files.append(output)
         os.system(cmd)
     rows.append(Row(title=title, files=files))
+for scale in [200, 400, 600]:
+    title: str = f"ImageMagick, {scale}%, scale down"
+    files: list[str] = []
+    for i in ICONS:
+        input: str = f"in/{i}.png"
+        tmp: str = f"out/imagemagick/{i}-{scale}_tmp.png"
+        os.system(f"magick {input} -filter point -resize {scale}% {tmp}")
+        output: str = f"out/imagemagick/{i}-{scale}.png"
+        os.system(f"magick {tmp} -filter Lanczos -resize 32x32 {tmp}")
+        os.remove(tmp)
+        files.append(output)
+    rows.append(Row(title=title, files=files))
 
 CSS: str = """
 body {
