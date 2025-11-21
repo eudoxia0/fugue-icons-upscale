@@ -62,9 +62,9 @@ with open("index.html", "w") as f:
     # ImageMagick
     for scale in [200, 400, 600]:
         f.write("<tr>")
-        f.write(f"<td>ImageMagick. {scale}%</td>")
+        f.write(f"<td>ImageMagick, {scale}%</td>")
         for i in ICONS:
-            f.write(f"<td><img src='.out/imagemagick/{i}-{scale}.png' width='32px' height='32px' /></td>")
+            f.write(f"<td><img src='./out/imagemagick/{i}-{scale}.png' width='32px' height='32px' /></td>")
         f.write("</tr>")
 
     f.write(f"</tbody></table></body><style>{CSS}</style></html>")
