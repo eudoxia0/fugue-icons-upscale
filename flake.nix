@@ -29,11 +29,10 @@
             autoreconf -vi
           '';
 
-          makeFlags = [ "PREFIX=$(out)" ];
-
           installPhase = ''
             mkdir -p $out/bin
-            cp hqx $out/bin/
+            # Copy the actual binary, not the libtool wrapper
+            cp .libs/hqx $out/bin/
           '';
         };
       in
