@@ -57,6 +57,39 @@ def imagemagick_downscaled() -> list[Row]:
         rows.append(Row(title=title, files=files))
     return rows
 
+def imagemagick_filters() -> list[Row]:
+    """Test various ImageMagick filters for pixel art upscaling"""
+    rows: list[Row] = []
+    ensure_dir("out/imagemagick_filters")
+    for filter_name in ["Box", "Mitchell", "Hermite"]:
+        for scale in [200, 400]:
+            title: str = f"ImageMagick {filter_name}, {scale}%"
+            files: list[str] = []
+            for i in ICONS:
+                input: str = f"in/{i}.png"
+                output: str = f"out/imagemagick_filters/{i}-{filter_name}-{scale}.png"
+                cmd: str = f"magick {input} -filter {filter_name} -resize {scale}% {output}"
+                files.append(output)
+                system(cmd)
+            rows.append(Row(title=title, files=files))
+    return rows
+
+def hqx() -> list[Row]:
+    """Test hqx algorithm for pixel art upscaling"""
+    rows: list[Row] = []
+    ensure_dir("out/hqx")
+    for scale in [2, 3, 4]:
+        title: str = f"hqx {scale}x"
+        files: list[str] = []
+        for i in ICONS:
+            input: str = f"in/{i}.png"
+            output: str = f"out/hqx/{i}-{scale}x.png"
+            cmd: str = f"hqx {scale} {input} {output}"
+            files.append(output)
+            system(cmd)
+        rows.append(Row(title=title, files=files))
+    return rows
+
 def waifu2x(noise_level: int = 0) -> list[Row]:
     """Try waifu2x if available"""
     rows: list[Row] = []
@@ -142,6 +175,8 @@ def main():
     rows: list[Row] = []
     rows.extend(imagemagick())
     rows.extend(imagemagick_downscaled())
+    rows.extend(imagemagick_filters())
+    rows.extend(hqx())
     rows.extend(waifu2x())
     rows.extend(waifu2x_smoothed())
     generate_html(rows)
