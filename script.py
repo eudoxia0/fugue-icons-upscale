@@ -105,7 +105,7 @@ def imagemagick_filters() -> list[Row]:
     return rows
 
 def scalenx() -> list[Row]:
-    """Test ScaleNx (Scale2x/3x/4x) algorithm for pixel art upscaling"""
+    """Test ScaleNx (Scale2x/3x) algorithm for pixel art upscaling"""
     rows: list[Row] = []
     ensure_dir("out/scalenx")
     scale_functions = {2: scale2x, 3: scale3x}
@@ -116,7 +116,10 @@ def scalenx() -> list[Row]:
             input_path: str = f"in/{i}.png"
             output_path: str = f"out/scalenx/{i}-{scale}x.png"
             img = Image.open(input_path)
-            scaled_img = scale_func(img)
+            # Convert to 3D list format, scale, convert back
+            image3d = image_to_3d_list(img)
+            scaled3d = scale_func(image3d)
+            scaled_img = list_3d_to_image(scaled3d)
             scaled_img.save(output_path)
             files.append(output_path)
         rows.append(Row(title=title, files=files))
