@@ -27,6 +27,34 @@ def system(cmd: str) -> None:
 def ensure_dir(path: str) -> None:
     os.makedirs(path, exist_ok=True)
 
+def image_to_3d_list(img: Image.Image) -> list[list[list[int]]]:
+    """Convert PIL Image to 3D nested list [row][col][channel]"""
+    img = img.convert('RGB')  # Ensure RGB mode
+    width, height = img.size
+    pixels = list(img.getdata())
+    # Reshape into [row][col][channel]
+    image3d = []
+    for y in range(height):
+        row = []
+        for x in range(width):
+            pixel = pixels[y * width + x]
+            row.append(list(pixel))
+        image3d.append(row)
+    return image3d
+
+def list_3d_to_image(image3d: list[list[list[int]]]) -> Image.Image:
+    """Convert 3D nested list [row][col][channel] to PIL Image"""
+    height = len(image3d)
+    width = len(image3d[0])
+    # Flatten the 3D list to 1D list of tuples
+    pixels = []
+    for row in image3d:
+        for pixel in row:
+            pixels.append(tuple(pixel))
+    img = Image.new('RGB', (width, height))
+    img.putdata(pixels)
+    return img
+
 def imagemagick() -> list[Row]:
     rows: list[Row] = []
     ensure_dir("out/imagemagick_normal")
