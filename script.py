@@ -70,7 +70,7 @@ def generate_html(rows: list[Row]):
     }
 
     th, td {
-        padding: 16px;
+        padding: 8px;
         text-align: center;
     }
     """
