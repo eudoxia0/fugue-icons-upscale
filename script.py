@@ -26,7 +26,7 @@ def imagemagick() -> list[Row]:
     rows: list[Row] = []
     os.mkdir("out/imagemagick_normal")
     for scale in [200, 400, 600]:
-        title: str = f"ImageMagick, {scale}%"
+        title: str = f"IM, {scale}%"
         files: list[str] = []
         for i in ICONS:
             input: str = f"in/{i}.png"
@@ -41,7 +41,7 @@ def imagemagick_downscaled():
     rows: list[Row] = []
     os.mkdir("out/imagemagick_scaled")
     for scale in [200, 400, 600]:
-        title: str = f"ImageMagick, {scale}%, scale down"
+        title: str = f"IM, {scale}%, scale down"
         files: list[str] = []
         for i in ICONS:
             input: str = f"in/{i}.png"
