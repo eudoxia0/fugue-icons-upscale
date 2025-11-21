@@ -223,14 +223,14 @@ def generate_html(rows: list[Row]):
         f.write("<tr>")
         f.write("<td>Original</td>")
         for i in ICONS:
-            f.write(f"<td><img src='./in/{i}.png' width='32px' height='32px' /></td>")
+            f.write(f"<td><img src='./in/{i}.png' width='16px' height='16px' /></td>")
         f.write("</tr>")
 
         for row in rows:
             f.write("<tr>")
             f.write(f"<td>{row.title}</td>")
             for file in row.files:
-                f.write(f"<td><img src='./{file}' width='32px' height='32px' /></td>")
+                f.write(f"<td><img src='./{file}' width='24px' height='24px' /></td>")
             f.write("</tr>")
 
         f.write(f"</tbody></table></body><style>{css}</style></html>")
