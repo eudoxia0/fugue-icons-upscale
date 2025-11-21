@@ -43,34 +43,16 @@ def imagemagick() -> list[Row]:
 def imagemagick_downscaled() -> list[Row]:
     rows: list[Row] = []
     ensure_dir("out/imagemagick_scaled")
-    for scale in [400, 800]:  # Overshoot more aggressively
-        downscale = 50 if scale == 400 else 25  # 400->200, 800->200
-        title: str = f"ImageMagick {scale}% → {downscale}%"
+    for scale in [400, 800, 1600]:  # Overshoot more aggressively
+        title: str = f"ImageMagick {scale}%, downscaled"
         files: list[str] = []
         for i in ICONS:
             input: str = f"in/{i}.png"
             tmp: str = f"out/imagemagick_scaled/{i}-{scale}_tmp.png"
-            system(f"magick {input} -filter point -resize {scale}% {tmp}")
             output: str = f"out/imagemagick_scaled/{i}-{scale}.png"
-            system(f"magick {tmp} -filter Lanczos -resize {downscale}% {output}")
+            system(f"magick {input} -filter point -resize {scale}% {tmp}")
+            system(f"magick {tmp} -filter Lanczos -resize 32x32 {output}")
             os.remove(tmp)
-            files.append(output)
-        rows.append(Row(title=title, files=files))
-    return rows
-
-def imagemagick_xbr() -> list[Row]:
-    """Use ImageMagick's -magnify which implements Scale2x algorithm"""
-    rows: list[Row] = []
-    ensure_dir("out/xbr")
-    for passes in [1, 2]:  # 1 pass = 2x, 2 passes = 4x
-        scale = 2 ** passes
-        title: str = f"Scale2x ({scale}x)"
-        files: list[str] = []
-        for i in ICONS:
-            input: str = f"in/{i}.png"
-            output: str = f"out/xbr/{i}-{scale}x.png"
-            magnify_cmd = " -magnify" * passes
-            system(f"magick {input}{magnify_cmd} {output}")
             files.append(output)
         rows.append(Row(title=title, files=files))
     return rows
@@ -78,11 +60,6 @@ def imagemagick_xbr() -> list[Row]:
 def waifu2x(noise_level: int = 0) -> list[Row]:
     """Try waifu2x if available"""
     rows: list[Row] = []
-    # Check if waifu2x is available
-    if os.system("which waifu2x-converter-cpp > /dev/null 2>&1") != 0:
-        print("waifu2x-converter-cpp not found, skipping...")
-        return rows
-
     ensure_dir("out/waifu2x")
     for scale in [2, 4]:
         title: str = f"waifu2x {scale}x (noise={noise_level})"
@@ -99,9 +76,6 @@ def waifu2x(noise_level: int = 0) -> list[Row]:
 def waifu2x_smoothed() -> list[Row]:
     """waifu2x with post-processing smoothing"""
     rows: list[Row] = []
-    if os.system("which waifu2x-converter-cpp > /dev/null 2>&1") != 0:
-        return rows
-
     ensure_dir("out/waifu2x_smooth")
     title: str = f"waifu2x 4x → smooth"
     files: list[str] = []
@@ -168,7 +142,6 @@ def main():
     rows: list[Row] = []
     rows.extend(imagemagick())
     rows.extend(imagemagick_downscaled())
-    rows.extend(imagemagick_xbr())
     rows.extend(waifu2x())
     rows.extend(waifu2x_smoothed())
     generate_html(rows)
