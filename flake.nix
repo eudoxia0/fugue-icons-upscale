@@ -18,7 +18,7 @@
           src = pkgs.fetchFromGitHub {
             owner = "grom358";
             repo = "hqx";
-            rev = "e02c0b7f07eb4b229166302a0d60e44540c876cf";
+            rev = "a1c7d415f4bb7b947c4c2e47faf220b0148f4bac";
             sha256 = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
           };
 
