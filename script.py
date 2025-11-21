@@ -3,7 +3,7 @@ import os
 import shutil
 from dataclasses import dataclass
 from PIL import Image
-from ScaleNx import scale2x, scale3x, scale4x
+from scalenx.scalenx import scale2x, scale3x
 
 ICONS: list[str] = [
     "arrow-branch-270",
@@ -80,7 +80,7 @@ def scalenx() -> list[Row]:
     """Test ScaleNx (Scale2x/3x/4x) algorithm for pixel art upscaling"""
     rows: list[Row] = []
     ensure_dir("out/scalenx")
-    scale_functions = {2: scale2x, 3: scale3x, 4: scale4x}
+    scale_functions = {2: scale2x, 3: scale3x}
     for scale, scale_func in scale_functions.items():
         title: str = f"Scale{scale}x"
         files: list[str] = []
